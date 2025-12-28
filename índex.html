@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Construtora Katraka</title>
+    <style>
+        /* --- CSS: Estilo Visual --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: #2c3e50;
+            color: #f1c40f;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        header h1 { margin: 0; font-size: 2.2em; text-transform: uppercase; }
+        header p { color: #ecf0f1; font-size: 1em; margin-top: 5px; }
+
+        /* Navegação */
+        nav {
+            background-color: #f1c40f;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 100; /* Garante que o menu fique acima de tudo */
+        }
+        nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h2 { 
+            border-bottom: 3px solid #f1c40f; 
+            padding-bottom: 10px; 
+            color: #2c3e50;
+        }
+
+        /* Inputs e Botões */
+        label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #2c3e50;
+            color: #f1c40f;
+            border: none;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover { background-color: #34495e; }
+
+        /* Botão específico do WhatsApp (Verde) */
+        .btn-zap {
+            background-color: #25D366;
+            color: white;
+            margin-top: 10px;
+        }
+        .btn-zap:hover { background-color: #128C7E; }
+
+        .resultado {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #d6e9c6;
+            border-radius: 5px;
+            display: none;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Construtora Katraka</h1>
+        <p>Rio Grande e Região</p>
+    </header>
+
+    <nav>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#agendamento">Agendar</a>
+        <a href="#vagas">Vagas</a>
+        <a href="#contato">Contato</a>
+    </nav>
+
+    <div id="orcamento" class="container">
+        <h2>💰 Simulador de Orçamento</h2>
+        <p>Calcule a estimativa e envie para nós.</p>
+        
+        <label for="area">Área da construção (m²):</label>
+        <input type="number" id="area" placeholder="Ex: 50">
+
+        <label for="padrao">Padrão de Acabamento:</label>
+        <select id="padrao">
+            <option value="1000">Básico (R$ 1.000/m²)</option>
+            <option value="1200">Médio (R$ 1.200/m²)</option>
+            <option value="1500">Alto Padrão (R$ 1.500/m²)</option>
+        </select>
+
+        <button onclick="calcularOrcamento()">Calcular Agora</button>
+        
+        <div id="resultadoOrcamento" class="resultado">
+            <span id="valorTexto"></span>
+            <button class="btn-zap" onclick="enviarOrcamentoZap()">Enviar este orçamento no WhatsApp</button>
+        </div>
+    </div>
+
+    <div id="agendamento" class="container">
+        <h2>📅 Agendar Visita</h2>
+        
+        <label>Seu Nome:</label>
+        <input type="text" id="agendaNome">
+        
+        <label>Data Preferida:</label>
+        <input type="date" id="agendaData">
+        
+        <button class="btn-zap" onclick="enviarAgendamento()">Solicitar pelo WhatsApp</button>
+    </div>
+
+    <div id="vagas" class="container">
+        <h2>👷 Trabalhe Conosco</h2>
+        <p>Envie o currículo por e-mail clicando abaixo.</p>
+        
+        <label>Nome Completo:</label>
+        <input type="text" id="candidatoNome">
+        
+        <label>Cargo Desejado:</label>
+        <input type="text" id="candidatoCargo" placeholder="Ex: Pedreiro">
+        
+        <p style="font-size:0.8em; color:#666; margin-top:10px;">
+            * Ao clicar, abrirá seu aplicativo de e-mail para você anexar o currículo.
+        </p>
+
+        <button onclick="prepararEmail()">Abrir E-mail e Anexar</button>
+    </div>
+
+    <div id="contato" class="container">
+        <h2>📍 Localização</h2>
+        <p><strong>Endereço:</strong> Rio Grande, RS</p>
+        <p><strong>WhatsApp:</strong> (53) 99165-0043</p> 
+        <p><strong>Email:</strong> AlemaoBecker72@gmail.com</p>
+        
+        <div style="margin-top:20px; border: 2px solid #ddd; overflow:hidden; border-radius:8px;">
+           <iframe 
+             width="100%" 
+             height="250" 
+             frameborder="0" 
+             scrolling="no" 
+             marginheight="0" 
+             marginwidth="0" 
+             src="https://maps.google.com/maps?q=Rio%20Grande%2C%20RS&t=&z=13&ie=UTF8&iwloc=&output=embed">
+           </iframe>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Construtora Katraka</p>
+    </footer>
+
+    <script>
+        /* --- Configuração dos Contatos --- */
+        // NÚMERO NOVO CONFIGURADO AQUI:
+        const numeroEmpresa = "5553991650043"; 
+        const emailEmpresa = "AlemaoBecker72@gmail.com";
+        
+        // Variável global para guardar o valor do orçamento calculado
+        var ultimoValorCalculado = "";
+
+        // Função 1: Calcular e Mostrar
+        function calcularOrcamento() {
+            var area = document.getElementById('area').value;
+            var preco = document.getElementById('padrao').value;
+
+            if(area === "") {
+                alert("Digite a área.");
+                return;
+            }
+
+            var total = area * preco;
+            var totalFormatado = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            
+            // Guarda o valor para usar no botão do Zap
+            ultimoValorCalculado = totalFormatado;
+
+            var divResultado = document.getElementById('resultadoOrcamento');
+            var spanTexto = document.getElementById('valorTexto');
+            
+            spanTexto.innerHTML = "Estimativa: " + totalFormatado;
+            divResultado.style.display = 'block';
+        }
+
+        // Função 1.1: Enviar o Orçamento calculado
+        function enviarOrcamentoZap() {
+            if(ultimoValorCalculado === "") {
+                alert("Calcule primeiro!");
+                return;
+            }
+            var texto = "Olá Katraka! Fiz uma simulação no site. Orçamento estimado: " + ultimoValorCalculado;
+            var link = "https://wa.me/" + numeroEmpresa + "?text=" + encodeURIComponent(texto);
+            window.open(link, '_blank');
+        }
+
+        // Função 2: Agendamento
+        function enviarAgendamento() {
+            var nome = document.getElementById('agendaNome').value;
+            var data = document.getElementById('agendaData').value;
+            
+            // Formata a data para dia/mês
+            var dataBonita = data.split("-").reverse().join("/");
+
+            if(nome && data) {
+                var texto = "Olá! Sou " + nome + ". Gostaria de agendar visita para dia " + dataBonita;
+                var link = "https://wa.me/" + numeroEmpresa + "?text=" + encodeURIComponent(texto);
+                window.open(link, '_blank');
+            } else {
+                alert("Preencha nome e data.");
+            }
+        }
+
+        // Função 3: E-mail
+        function prepararEmail() {
+            var nome = document.getElementById('candidatoNome').value;
+            var cargo = document.getElementById('candidatoCargo').value;
+
+            if(nome) {
+                var link = "mailto:" + emailEmpresa + 
+                           "?subject=Currículo para " + cargo + 
+                           "&body=Olá, segue meu currículo em anexo. Nome: " + nome;
+                window.location.href = link;
+            } else {
+                alert("Digite seu nome.");
+            }
+        }
+    </script>
+</body>
+</html>
+
+
